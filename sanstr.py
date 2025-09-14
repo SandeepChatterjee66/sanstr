@@ -275,6 +275,8 @@ class TemplateProcessor:
         
         # Add special variables
         self.variables['TODAY'] = datetime.now().strftime('%Y-%m-%d')
+        self.variables['NOW'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        self.variables['PWD'] = str(Path.cwd())
         
         # Add environment variables
         for key, value in os.environ.items():
@@ -863,8 +865,15 @@ class SanstrCLI:
         args = parser.parse_args()
         
         try:
-            if hasattr(args, 'func'):
-                args.func(args)
+            # Handle subcommands
+            if args.command in ['template', 'escape']:
+                if hasattr(args, 'func'):
+                    args.func(args)
+                else:
+                    parser.print_help()
+            # Handle main processing (template or replacement)
+            elif args.pattern:
+                self.main_command(args)
             else:
                 parser.print_help()
         except SanstrError as e:

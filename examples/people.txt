@@ -1,0 +1,9 @@
+# people.txt (declaration file)
+names = ''''
+Alice
+Bob
+Charlie
+'''
+
+greeting = "Welcome"
+department = "Engineering"

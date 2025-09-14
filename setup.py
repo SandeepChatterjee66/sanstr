@@ -13,12 +13,12 @@ long_description = (this_directory / "README.md").read_text(encoding='utf-8')
 setup(
     name="sanstr",
     version="1.0.0",
-    author="Claude (Anthropic)",
-    author_email="support@anthropic.com",
+    author="Sandeep Chatterjee",
+    author_email="sandeepchatterjee123321@gmail.com",
     description="A powerful string manipulation language and utility",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/anthropic/sanstr",
+    url="https://github.com/SandeepChatterjee66/sanstr",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 5 - Production/Stable",
@@ -66,8 +66,8 @@ setup(
         "automation",
     ],
     project_urls={
-        "Bug Reports": "https://github.com/anthropic/sanstr/issues",
-        "Source": "https://github.com/anthropic/sanstr",
-        "Documentation": "https://github.com/anthropic/sanstr/blob/main/README.md",
+        "Bug Reports": "https://github.com/SandeepChatterjee66/sanstr/issues",
+        "Source": "https://github.com/SandeepChatterjee66/sanstr",
+        "Documentation": "https://github.com/SandeepChatterjee66/sanstr/blob/main/README.md",
     },
 )
