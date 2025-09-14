@@ -983,7 +983,7 @@ sanstr "old->new" --input=files/ --output=updated/ --dry-run
 See detailed processing information:
 
 ```bash
-sanstr template.tmpl --declaration=vars.txt --verbose
+sanstr process path/template.tmpl --declaration=vars.txt --verbose
 ```
 
 ### Configuration

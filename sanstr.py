@@ -1061,19 +1061,14 @@ class SanstrCLI:
                 print(f"  {key}: {value}")
         
         # Get template content
-        if args.pattern.endswith('.tmpl'):
-            # Template file
-            template_name = args.pattern[:-5]  # Remove .tmpl extension
-            template_content = self.template_manager.get_template(template_name)
+        pattern_path = Path(args.pattern)
+        if pattern_path.exists():
+            with open(pattern_path, 'r', encoding='utf-8') as f:
+                template_content = f.read()
         else:
-            # Direct template content or template file path
-            pattern_path = Path(args.pattern)
-            if pattern_path.exists():
-                with open(pattern_path, 'r', encoding='utf-8') as f:
-                    template_content = f.read()
-            else:
-                # Treat as direct template content
-                template_content = args.pattern
+            # Template file
+            template_name = args.pattern[:-5] if args.pattern.endswith('.tmpl') else args.pattern
+            template_content = self.template_manager.get_template(template_name)
         
         # Process template
         processor = TemplateProcessor(variables)
