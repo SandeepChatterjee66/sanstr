@@ -891,7 +891,7 @@ class SanstrCLI:
             formatter_class=argparse.RawDescriptionHelpFormatter
         )
         
-        subparsers = parser.add_subparsers(dest='command', help='Available commands')
+        subparsers = parser.add_subparsers(dest='command')
         
         # Template management commands
         template_parser = subparsers.add_parser('template', help='Manage templates')
@@ -920,31 +920,21 @@ class SanstrCLI:
         escape_parser.set_defaults(func=self.escape_command)
         
         # Main processing command (default)
-        parser.add_argument('pattern', nargs='?', help='Template file or replacement pattern')
-        parser.add_argument('--input', help='Input file or directory')
-        parser.add_argument('--output', help='Output file or directory')
-        parser.add_argument('--declaration', help='Declaration file or directory')
-        parser.add_argument('--mode', choices=['content', 'filename'], default='content',
-                          help='Operation mode: content or filename replacement')
-        parser.add_argument('--dry-run', action='store_true',
-                          help='Preview changes without executing them')
-        parser.add_argument('-v', '--verbose', action='store_true',
-                          help='Enable verbose output')
-        
-        parser.set_defaults(func=self.main_command)
+        main_parser = subparsers.add_parser('process', help='Process template or replacement')
+        main_parser.add_argument('pattern', help='Template file or replacement pattern')
+        main_parser.add_argument('--input', help='Input file or directory')
+        main_parser.add_argument('--output', help='Output file or directory')
+        main_parser.add_argument('--declaration', help='Declaration file or directory')
+        main_parser.add_argument('--mode', choices=['content', 'filename'], default='content',
+                            help='Operation mode: content or filename replacement')
+        main_parser.add_argument('--dry-run', action='store_true',
+                            help='Preview changes without executing them')
+        main_parser.add_argument('-v', '--verbose', action='store_true',
+                            help='Enable verbose output')
+        main_parser.set_defaults(func=self.main_command)
         
         return parser
-    
-    def template_list(self, args):
-        """List all available templates"""
-        templates = self.template_manager.list_templates()
-        if templates:
-            print("Available templates:")
-            for template in templates:
-                print(f"  - {template}")
-        else:
-            print("No templates found.")
-    
+        
     def template_create(self, args):
         """Create a new template"""
         print("Enter your template content (press Ctrl+D on Unix/Ctrl+Z on Windows when done):")
@@ -969,6 +959,16 @@ class SanstrCLI:
             
         except KeyboardInterrupt:
             print("\nTemplate creation cancelled.")
+            
+    def template_list(self, args):
+        """List all available templates"""
+        templates = self.template_manager.list_templates()
+        if templates:
+            print("Available templates:")
+            for template in templates:
+                print(f"  - {template}")
+        else:
+            print("No templates found.")
     
     def template_edit(self, args):
         """Edit an existing template"""

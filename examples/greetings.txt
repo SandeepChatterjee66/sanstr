@@ -1,0 +1,14 @@
+# welcome.tmpl (template file)
+Welcome Alice
+Bob
+Charlie
+!
+You are now part of the Engineering team.
+
+# Expected output:
+# Welcome Alice!
+# You are now part of the Engineering team.
+# Welcome Bob!
+# You are now part of the Engineering team.
+# Welcome Charlie!
+# You are now part of the Engineering team.
