@@ -1,0 +1,6 @@
+# One rule per line. All rules are applied simultaneously, in one pass.
+colour->color
+flavour->flavor
+organise->organize
+centre->center
+analyse->analyze
