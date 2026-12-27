@@ -1,5 +1,2 @@
-pytest>=6.0
-pytest-cov>=2.10
-black>=21.0
-flake8>=3.8
-mypy>=0.800
+pytest>=7
+z3-solver>=4.12
