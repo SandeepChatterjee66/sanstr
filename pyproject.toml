@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sanstr"
+version = "2.0.0"
+description = "Templating, find/replace and renaming built on finite automata"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sandeep Chatterjee" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["templating", "find-replace", "rename", "automata", "aho-corasick", "cli", "text-processing"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing",
+  "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+solver = ["z3-solver>=4.12"]
+dev = ["pytest>=7", "z3-solver>=4.12"]
+
+[project.scripts]
+sanstr = "sanstr.cli:main"
+
+[project.urls]
+Source = "https://github.com/SandeepChatterjee66/sanstr"
+Documentation = "https://github.com/SandeepChatterjee66/sanstr/tree/main/docs"
+
+[tool.setuptools.packages.find]
+include = ["sanstr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
