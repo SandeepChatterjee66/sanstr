@@ -1,0 +1,8 @@
+# Variables for welcome.tmpl
+names = ''''
+Alice
+Bob
+Charlie
+'''
+greeting = "Welcome"
+department = "Engineering"
