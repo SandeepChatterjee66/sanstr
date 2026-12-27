@@ -1,0 +1,16 @@
+{{# A report showing FOR, IF/ELIF/ELSE, SET, mappings and filters. #}}
+{{ SET heading = $$title.title }}
+# $$heading
+Owner: $$owner.name.title ($$owner.team.upper)
+
+{{ FOR item IN items }}
+{{ IF $$item.value >= 1000 }}
+- $$item.name.ljust[8]: $$item.value.commas (large)
+{{ ELIF $$item.value < 10 }}
+- $$item.name.ljust[8]: $$item.value (watch)
+{{ ELSE }}
+- $$item.name.ljust[8]: $$item.value
+{{ ENDIF }}
+{{ ENDFOR }}
+
+Generated $$TODAY.
