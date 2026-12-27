@@ -1,0 +1,9 @@
+{
+  "title": "quarterly report",
+  "owner": {"name": "ada lovelace", "team": "analytics"},
+  "items": [
+    {"name": "revenue", "value": 1250000},
+    {"name": "churn", "value": 3},
+    {"name": "nps", "value": 61}
+  ]
+}
