@@ -46,3 +46,5 @@ ENV/
 # sanstr specific
 .sanstr/
 .sanstrrc
+.venv/
+bench-data/
