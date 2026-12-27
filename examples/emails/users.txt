@@ -1,0 +1,4 @@
+users = ''''
+john.doe@example.com
+jane.smith@example.org
+'''
