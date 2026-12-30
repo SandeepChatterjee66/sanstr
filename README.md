@@ -1,7 +1,7 @@
 <h1 align="center">SanStr</h1>
 
 <p align="center">
-  <b>A fast string engine with simple usage, built on a formal language.</b><br>
+  <b>Automata and Lex can be cool. A fast string engine with simple usage, built on a formal language.</b><br>
   Generate text, rewrite code bases and rename thousands of files with one fast, safe command.<br>
   Templating, find-and-replace and renaming built on finite automata, pushdown parsers and SAT/SMT solvers.<br>
 
