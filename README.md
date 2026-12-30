@@ -4,8 +4,9 @@
   <b>Automata and Lex can be cool. A fast string engine with simple usage, built on a formal language.</b><br>
   Generate text, rewrite code bases and rename thousands of files with one fast, safe command.<br>
   Templating, find-and-replace and renaming built on finite automata, pushdown parsers and SAT/SMT solvers.<br>
-
+The full story, with each feature written as a formal automaton problem, is in [docs/theory.md](docs/theory.md).
 </p>
+
 
 <p align="center">
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-blue">
@@ -95,7 +96,7 @@ Every feature of SanStr is a classic problem from computer science, solved with 
 | Dead `IF` branches | Tseitin + DPLL SAT, or Z3 SMT over strings and reals | A proof that a branch can never run |
 | Rename collisions | Z3 string theory + CEGAR | A proof that the rule is one-to-one, or two concrete names that collide |
 
-The full story, with each feature written as a formal automaton problem, is in [docs/theory.md](docs/theory.md).
+
 
 ## Engineered for speed
 
