@@ -4,7 +4,7 @@
   <b>Automata and Lex can be cool. A fast string engine with simple usage, built on a formal language.</b><br>
   Generate text, rewrite code bases and rename thousands of files with one fast, safe command.<br>
   Templating, find-and-replace and renaming built on finite automata, pushdown parsers and SAT/SMT solvers.<br>
-The full story, with each feature written as a formal automaton problem, is in [docs/theory.md](docs/theory.md).
+The full story, with each feature written as a formal automaton problem, is in <a href="docs/theory.md">docs/theory.md</a>.
 </p>
 
 
